@@ -20,6 +20,7 @@
 - Fixed missing dpad down button in piano roll.
 - Fixed Mupen sometimes staying around as a zombie process after closing.
 - Fixed rombrowser entries for unreachable ROMs leaving ghost items.
+- Fixed typing to select and highlight ROMs by name in the rombrowser.
 - Fixed multi-line subtitles in toasts causing them to fill the window horizontally.
 - Fixed captures started too early or right after savestate loads having buggy audio.
 - Fixed inaccurate flipped rectangle rendering in TASVideo.
@@ -29,6 +30,7 @@
 - Fixed the generated STROOP config line causing STROOP to fail to attach to x64 Mupen processes.   
 - Fixed issues with framebuffer staleness related to savestates. 
 - Fixed a framebuffer emulation inaccuracy.
+- Fixed assigning certain non-ASCII hotkeys (like `ä`) not working as expected.
 - Potentially fixed spurious swapchain initialization errors on ROM start.
 
 ## ⚡ Performance
