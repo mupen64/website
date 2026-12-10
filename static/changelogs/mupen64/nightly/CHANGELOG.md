@@ -3,6 +3,7 @@
 ## ✨ Features
 
 - Overhauled the statusbar.
+- Added ten rows of savestate slots (total of 100 slots).
 - Added F3DEX3 microcode support to TASVideo.
 - Added Lua script-owned window API.
 - Added scoped hotkeys (with Lua API).
@@ -11,6 +12,7 @@
 - Added a "Don't show again" button that silences toasts of a given type until a restart.
 - Added an Overwrite in-place movie toggle for recording over existing input samples.
 - Added a prompt to make Mupen64 the default app for .m64 movie files.
+- Hid Lua presenter and lazy renderer initialization settings from the config dialog.
 
 ## 🐞 Bugfixes
 
@@ -42,6 +44,8 @@
 - Improved Pure Interpreter core performance when breakpoints are present.
 - Improved statusbar performance.
 - Improved game graphics presentation performance.
+- Improved performance of the dynamic recompiler core (better code generation).
+- Improved state save and load performance.
 - Slightly improved TASRSP performance.
 
 # 1.5.0-8
