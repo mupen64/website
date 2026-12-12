@@ -15,6 +15,7 @@
 - Hid Lua presenter and lazy renderer initialization settings from the config dialog.
 - Changed readonly option items in the config dialog to be grayed out instead of accompanied by a "deny" icon.
 - Replaced on/off option item text in the config dialog with checkboxes.
+- Improved A/V sync in captures.
 
 ## 🐞 Bugfixes
 
@@ -25,6 +26,8 @@
 - Fixed Alt and F10 not activating the main window's menu bar.
 - Fixed screenshot overwriting when more than one is taken within a second.
 - Fixed screenshots not respecting configured screenshot directory.
+- Fixed movie backups losing inputs when loading an earlier savestate in read-write mode.
+- Fixed movie backups overwriting each other when created within the same second.
 - Fixed missing dpad down button in piano roll.
 - Fixed Mupen sometimes staying around as a zombie process after closing.
 - Fixed rombrowser entries for unreachable ROMs leaving ghost items.
