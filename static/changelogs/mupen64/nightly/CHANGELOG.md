@@ -10,6 +10,7 @@
 - Improved TASVideo widescreen support.
 - Overhauled the piano roll to accept inputs from TASInput.
 - Added tooltips to the TASVideo config dialog.
+- Increased game refresh rate to match the monitor's when using TAS Video.
 - Added a "Don't show again" button that silences toasts of a given type until a restart.
 - Added an Overwrite in-place movie toggle for recording over existing input samples.
 - Added a prompt to make Mupen64 the default app for .m64 movie files.
@@ -25,6 +26,7 @@
 
 ## 🐞 Bugfixes
 
+- Fixed certain settings not being saved when changed from outside the config dialog.
 - Fixed Lua-created windows turning black when unfocused under Wine.
 - Fixed the statusbar turning white after a Lua script resizes the main window under Wine.
 - Fixed Lua graphics staying above other applications when Mupen is sent to the background under Wine.
@@ -51,11 +53,12 @@
 - Fixed low contrast on option item changed indicators in dark mode.
 - Fixed the option item editbox breaking when scrolling the settings list.
 - Fixed inconsistent capitalization of option item names.
+- Fixed a crash when hittesting zero-length strings with painter API under wine. 
 - Potentially fixed spurious swapchain initialization errors on ROM start.
 
 ## ⚡ Performance
 
-- Improved TASVideo performance.
+- Greatly improved emulation, TAS Video plugin, and graphics presentation performance.
 - Improved Pure Interpreter core performance when breakpoints are present.
 - Improved statusbar performance.
 - Improved game graphics presentation performance.
