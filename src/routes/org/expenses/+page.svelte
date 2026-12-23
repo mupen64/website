@@ -97,7 +97,7 @@
 
 <main>
 	<section
-		class="border-b border-dashed border-slate-400/70 bg-slate-100/50 p-16 pt-24 pb-12 shadow-sm dark:border-slate-600/70 dark:bg-slate-900/30"
+		class="expenses-hero full-bleed full-bleed-hero border-b border-dashed border-slate-400/70 bg-slate-100/50 pt-24 pb-12 shadow-sm xl:-mt-20 xl:pt-44 dark:border-slate-600/70 dark:bg-slate-900/30"
 	>
 		<div class="mx-auto max-w-6xl">
 			<h1 class="text-4xl font-bold">Expenses</h1>
@@ -175,3 +175,14 @@
 		</div>
 	</section>
 </main>
+
+<style>
+	@media (min-width: 80rem) {
+		.expenses-hero {
+			background-color: light-dark(
+				color-mix(in srgb, var(--color-slate-100) 50%, var(--surface-100)),
+				color-mix(in srgb, var(--color-slate-900) 30%, var(--surface-100))
+			);
+		}
+	}
+</style>

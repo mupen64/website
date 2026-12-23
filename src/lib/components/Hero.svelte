@@ -22,7 +22,7 @@
 </script>
 
 <section
-	class="-mt-16 border-b border-slate-200 p-16 pt-32 pb-24 shadow-lg dark:border-slate-700"
+	class="full-bleed full-bleed-hero -mt-16 border-b border-slate-200 pt-32 pb-24 shadow-lg dark:border-slate-700"
 	style={bg_style}
 >
 	<div class="mx-auto max-w-6xl">

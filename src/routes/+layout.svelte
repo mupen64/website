@@ -54,7 +54,7 @@
 	<link rel="icon" href={mupen64} />
 </svelte:head>
 
-<div class="flex min-h-dvh flex-col">
+<div class="site-shell flex min-h-dvh flex-col">
 	<div
 		class="sticky top-0 z-50 mx-auto w-full shrink-0 border-b border-slate-400 bg-white shadow-sm md:max-w-6xl md:rounded-b-xl md:border-x dark:border-slate-600 dark:bg-slate-900"
 	>
@@ -186,7 +186,7 @@
 		{/if}
 	</div>
 
-	<footer class="noise w-full bg-slate-100/70 dark:bg-slate-900/70">
+	<footer class="full-bleed noise bg-slate-100/70 dark:bg-slate-900/70">
 		<hr class="border-dashed border-slate-400/70 dark:border-slate-600/70" />
 		<div class="flex flex-col items-center justify-center p-10 text-center">
 			<div class="mb-5 flex flex-row items-center gap-2">
@@ -224,3 +224,70 @@
 		</div>
 	</footer>
 </div>
+
+<style>
+	@media (min-width: 80rem) {
+		footer {
+			background-color: light-dark(
+				color-mix(in srgb, var(--color-slate-100) 70%, var(--surface-100)),
+				color-mix(in srgb, var(--color-slate-900) 70%, var(--surface-100))
+			);
+		}
+
+		.site-shell {
+			--gutter-offset: clamp(1.5rem, (100vw - var(--container-7xl)) / 2, 8rem);
+			--gutter-width: calc(var(--gutter-offset) / 2);
+			--page-inset: calc(var(--gutter-offset) + var(--gutter-width));
+			--grid-spacing: 1.5rem;
+			--gutter-grid: color-mix(in srgb, var(--surface-content) 10%, transparent);
+			--gutter-shadow: light-dark(rgb(2 6 23 / 16%), rgb(0 0 0 / 55%));
+			--outer-grid-line: color-mix(in srgb, var(--surface-content) 4%, transparent);
+			--outer-grid-columns: repeating-linear-gradient(
+				to right,
+				var(--outer-grid-line) 0 1px,
+				transparent 1px var(--grid-spacing)
+			);
+			--outer-grid-rows: repeating-linear-gradient(
+				to bottom,
+				var(--outer-grid-line) 0 1px,
+				transparent 1px var(--grid-spacing)
+			);
+			position: relative;
+			isolation: isolate;
+			padding-inline: var(--page-inset);
+			background:
+				var(--outer-grid-columns) left top / var(--gutter-offset) 100% no-repeat,
+				var(--outer-grid-rows) left top / var(--gutter-offset) 100% no-repeat,
+				var(--outer-grid-columns) right top / var(--gutter-offset) 100% no-repeat,
+				var(--outer-grid-rows) right top / var(--gutter-offset) 100% no-repeat;
+		}
+
+		.site-shell::before,
+		.site-shell::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			z-index: -1;
+			inline-size: var(--gutter-width);
+			pointer-events: none;
+			background-color: light-dark(
+				color-mix(in srgb, var(--surface-100) 94%, black),
+				color-mix(in srgb, var(--surface-100) 65%, black)
+			);
+			background-image:
+				linear-gradient(to right, var(--gutter-grid) 1px, transparent 1px),
+				linear-gradient(to bottom, var(--gutter-grid) 1px, transparent 1px);
+			background-size: var(--grid-spacing) var(--grid-spacing);
+			border-right: 1px solid var(--gutter-grid);
+			box-shadow: inset 0 0 0.625rem var(--gutter-shadow);
+		}
+
+		.site-shell::before {
+			inset-inline-start: var(--gutter-offset);
+		}
+
+		.site-shell::after {
+			inset-inline-end: var(--gutter-offset);
+		}
+	}
+</style>
