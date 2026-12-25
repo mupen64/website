@@ -11,11 +11,13 @@ This is a development version.
 ## ⚡ Performance
 
 - Improved memory reading performance.
+- Improved general performance.
 
 ## 🐞 Bugfixes
 
 - Fixed increment angle action not wrapping the angle correctly
 - Fixed "System" animation mode not respecting user preference
+- Fixed crash when the address of area_update_objects isn't defined (happens on certain ROMs).
 
 # 7.0.0
 
