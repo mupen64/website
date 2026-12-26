@@ -39,6 +39,11 @@
 	--color-accent-900: #7f1d1d;
 }
 
+#wiki pre > code {
+  background-color: #334155cc;
+  color: #f1f5f9;
+}
+
 :root {
 	color-scheme: light;
 	--surface-100: #f8fafc;
