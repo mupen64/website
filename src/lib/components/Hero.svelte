@@ -6,7 +6,7 @@
 		name,
 		description,
 		logo,
-		nightly_logo = undefined,
+		logoContent = undefined,
 		repository,
 		docs = undefined,
 		button = undefined,
@@ -32,24 +32,10 @@
 					: 'text-slate-950'}"
 		>
 			<div class="relative h-48 w-48 shrink-0">
-				<img
-					src={logo}
-					alt="{name} Logo"
-					fetchpriority="high"
-					class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {nightly_logo &&
-					version_hovered
-						? 'opacity-0'
-						: 'opacity-100'}"
-				/>
-				{#if nightly_logo}
-					<img
-						src={nightly_logo}
-						alt=""
-						aria-hidden="true"
-						class="object-fit absolute inset-0 h-full w-full transition-opacity duration-300 {version_hovered
-							? 'opacity-100'
-							: 'opacity-0'}"
-					/>
+				{#if logoContent}
+					{@render logoContent()}
+				{:else}
+					<img src={logo} alt="{name} Logo" fetchpriority="high" class="object-fit h-full w-full" />
 				{/if}
 			</div>
 			<div class="flex flex-col gap-4">

@@ -3,7 +3,7 @@
 	import { Card } from 'flowbite-svelte';
 	import RepackDownloadButton from '$lib/components/RepackDownloadButton.svelte';
 	import mupen64 from '$lib/assets/mupen64.svg';
-	import mupen64Nightly from '$lib/assets/mupen64-nightly.svg';
+	import MupenLogo from './MupenLogo.svelte';
 	import lua from '$lib/assets/lua.svg';
 	import demo from '$lib/assets/demo.webp';
 	import Hero from '$lib/components/Hero.svelte';
@@ -51,8 +51,7 @@
 		description={nightly || nightly_hovered
 			? 'Bleeding-edge builds of the advanced N64 TASing emulator.'
 			: 'Advanced N64 TASing emulator.'}
-		logo={nightly ? mupen64Nightly : mupen64}
-		nightly_logo={nightly ? undefined : mupen64Nightly}
+		logo={mupen64}
 		repository="https://github.com/mupen64/mupen64-rr-lua"
 		docs={nightly
 			? resolve('/docs/[product]/[channel]', { product: 'mupen64', channel: 'nightly' })
@@ -60,7 +59,10 @@
 		palette={nightly || nightly_hovered ? 'mupen64-nightly' : 'mupen64'}
 		dark={true}
 	>
-		{#snippet button(dark: boolean)}
+		{#snippet logoContent()}
+			<MupenLogo duration={16} nightly={nightly || nightly_hovered} />
+		{/snippet}
+		{#snippet button()}
 			<RepackDownloadButton
 				channels={['stable', 'nightly']}
 				primaryChannel={nightly ? 'nightly' : 'stable'}
