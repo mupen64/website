@@ -45,6 +45,10 @@
 	--color-surface-300: light-dark(#e2e8f0, #1e293b);
 	--color-surface-content: light-dark(#0f172a, #e2e8f0);
 	--color-gutter-shadow: light-dark(rgb(2 6 23 / 16%), rgb(0 0 0 / 55%));
+	--color-diff-addition: #86efac;
+	--color-diff-addition-bg: rgb(22 101 52 / 30%);
+	--color-diff-removal: #fca5a5;
+	--color-diff-removal-bg: rgb(153 27 27 / 30%);
 
 	--color-hero-mupen64-start: light-dark(#fff9f7, #303039);
 	--color-hero-mupen64-end: light-dark(#efdcd8, #18181e);
@@ -207,4 +211,19 @@ body {
 
 * {
     border-radius: 0 !important;
+}
+
+.doc-diff-addition,
+.doc-diff-removal {
+	box-decoration-break: clone;
+}
+
+.doc-diff-addition {
+	color: var(--color-diff-addition);
+	background-color: var(--color-diff-addition-bg);
+}
+
+.doc-diff-removal {
+	color: var(--color-diff-removal);
+	background-color: var(--color-diff-removal-bg);
 }

@@ -83,13 +83,44 @@ function renderDoc(content: string) {
 		hooks: {
 			postprocess(html) {
 				for (const [from, to] of [
-					['[!NOTE]', '<div class="note">'], ['[!NOTE---]', '</div>'],
-					['[!TIP]', '<div class="tip">'], ['[!TIP---]', '</div>'],
-					['[!WARN]', '<div class="warn">'], ['[!WARN---]', '</div>'],
-					['[!CAUTION]', '<div class="caution">'], ['[!CAUTION---]', '</div>']
-				]) html = html.replaceAll(from, to);
-				html = html.replace(/<p(?=[\s>])/g, '<p class="my-2"').replace(/<a(?!\s+class=)/g, '<a class="app-link"');
-				html = html.replaceAll('<code', '<code class="rounded bg-slate-200 px-1 py-0.5 font-mono text-[0.95em] dark:bg-slate-700/80"').replaceAll('<pre', '<pre class="my-4 w-full overflow-x-auto rounded-xl border border-slate-300 bg-slate-950 p-4 text-slate-100 dark:border-slate-700"').replaceAll('<table', '<table class="doc-table"').replaceAll('<ol', '<ol class="ol"');
+					['[!NOTE]', '<div class="note">'],
+					['[!NOTE---]', '</div>'],
+					['[!TIP]', '<div class="tip">'],
+					['[!TIP---]', '</div>'],
+					['[!WARN]', '<div class="warn">'],
+					['[!WARN---]', '</div>'],
+					['[!CAUTION]', '<div class="caution">'],
+					['[!CAUTION---]', '</div>']
+				])
+					html = html.replaceAll(from, to);
+				html = html.replace(
+					/<pre><code class="language-diff">([\s\S]*?)<\/code><\/pre>/g,
+					(_, code: string) => {
+						const coloredLines = code
+							.split('\n')
+							.map((line) => {
+								if (line.startsWith('+')) return `<span class="doc-diff-addition">${line}</span>`;
+								if (line.startsWith('-')) return `<span class="doc-diff-removal">${line}</span>`;
+								return line;
+							})
+							.join('\n');
+						return `<pre><code class="language-diff">${coloredLines}</code></pre>`;
+					}
+				);
+				html = html
+					.replace(/<p(?=[\s>])/g, '<p class="my-2"')
+					.replace(/<a(?!\s+class=)/g, '<a class="app-link"');
+				html = html
+					.replaceAll(
+						'<code>',
+						'<code class="rounded bg-slate-200 px-1 py-0.5 font-mono text-[0.95em] dark:bg-slate-700/80">'
+					)
+					.replaceAll(
+						'<pre>',
+						'<pre class="my-4 w-full overflow-x-auto rounded-xl border border-slate-300 bg-slate-950 p-4 text-slate-100 dark:border-slate-700">'
+					)
+					.replaceAll('<table', '<table class="doc-table"')
+					.replaceAll('<ol', '<ol class="ol"');
 				return html;
 			}
 		}
@@ -98,7 +129,8 @@ function renderDoc(content: string) {
 }
 
 export const load: PageServerLoad = async ({ params }) => {
-	if (!isDocsProduct(params.product) || !isDocsChannel(params.channel)) error(404, 'Documentation not found');
+	if (!isDocsProduct(params.product) || !isDocsChannel(params.channel))
+		error(404, 'Documentation not found');
 	const docSlugs = await listDocSlugs(params.product, params.channel);
 	if (params.slug === '') {
 		const firstSlug = docSlugs[0];
