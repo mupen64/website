@@ -57,6 +57,11 @@
 	--color-doc-product-muted: #64748b;
 }
 
+#wiki pre > code {
+  background-color: #334155cc;
+  color: #f1f5f9;
+}
+
 :root {
 	color-scheme: light;
 }
