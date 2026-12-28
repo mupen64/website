@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	import type { Channel } from '$lib/helpers/RepackDownloadHelper';
 	import { downloadUrls } from '$lib/helpers/RepackDownloadHelper';
-	import MupenLogoAnimated from '$lib/components/MupenLogoAnimated.svelte';
+	import MupenLogo from '$lib/components/MupenLogo.svelte';
 	import StarBeg from '$lib/components/StarBeg.svelte';
 	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
 	const channel = $derived(page.params.channel as Channel);
@@ -32,7 +32,7 @@
 		>
 			<div class="flex w-full flex-col items-center gap-2">
 				<div class="h-32 w-32">
-					<MupenLogoAnimated duration={16} nightly={channel.startsWith('nightly-')} />
+					<MupenLogo duration={16} nightly={channel.startsWith('nightly-')} />
 				</div>
 
 				<br />

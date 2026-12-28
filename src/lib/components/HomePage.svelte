@@ -3,7 +3,6 @@
 	import { Card } from 'flowbite-svelte';
 	import RepackDownloadButton from '$lib/components/RepackDownloadButton.svelte';
 	import mupen64 from '$lib/assets/mupen64.svg';
-	import LogoSpin from './LogoSpin.svelte';
 	import MupenLogo from './MupenLogo.svelte';
 	import lua from '$lib/assets/lua.svg';
 	import demo from '$lib/assets/demo.webp';
@@ -61,9 +60,7 @@
 		dark={true}
 	>
 		{#snippet logoContent()}
-			<LogoSpin duration={16} nightly={nightly || nightly_hovered}>
-				<MupenLogo nightly={nightly || nightly_hovered} />
-			</LogoSpin>
+			<MupenLogo duration={16} nightly={nightly || nightly_hovered} />
 		{/snippet}
 		{#snippet button()}
 			<RepackDownloadButton

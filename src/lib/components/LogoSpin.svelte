@@ -14,6 +14,7 @@
 	const turn = Math.PI * 2;
 	const coastTime = 1.8;
 	const maxSpeed = 2 * turn;
+	let logo: HTMLButtonElement;
 	let angle = $state(Math.PI / 4);
 	let drag: { id: number; x: number; time: number; scale: number; speed: number } | undefined;
 	let origin = Math.PI / 4;
@@ -44,8 +45,19 @@
 			}
 			frame = requestAnimationFrame(rotate);
 		}
-		frame = requestAnimationFrame(rotate);
-		return () => cancelAnimationFrame(frame);
+
+		// The angle is time-based, so resuming needs no catch-up frames.
+		const observer = new IntersectionObserver((entries) => {
+			cancelAnimationFrame(frame);
+			if (entries[entries.length - 1].isIntersecting) {
+				frame = requestAnimationFrame(rotate);
+			}
+		});
+		observer.observe(logo);
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(frame);
+		};
 	});
 
 	function grab(event: PointerEvent & { currentTarget: HTMLButtonElement }) {
@@ -95,7 +107,7 @@
 	type="button"
 	aria-label={nightly ? 'Spin Mupen64 Nightly logo' : 'Spin Mupen64 logo'}
 	aria-keyshortcuts="ArrowLeft ArrowRight"
-	style:--rotation={angle + 'rad'}
+	bind:this={logo}
 	class="block w-full cursor-grab touch-pan-y touch-pinch-zoom select-none active:cursor-grabbing"
 	onpointerdown={grab}
 	onpointermove={move}
