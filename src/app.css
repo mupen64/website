@@ -49,6 +49,8 @@
 	--color-diff-addition-bg: rgb(22 101 52 / 30%);
 	--color-diff-removal: #fca5a5;
 	--color-diff-removal-bg: rgb(153 27 27 / 30%);
+	--color-doc-code-background: #334155cc;
+	--color-doc-code-foreground: #f1f5f9;
 
 	--color-hero-mupen64-start: light-dark(#fff9f7, #303039);
 	--color-hero-mupen64-end: light-dark(#efdcd8, #18181e);
@@ -62,8 +64,8 @@
 }
 
 #wiki pre > code {
-  background-color: #334155cc;
-  color: #f1f5f9;
+  background-color: var(--color-doc-code-background);
+  color: var(--color-doc-code-foreground);
 }
 
 :root {
