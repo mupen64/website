@@ -3,19 +3,17 @@
 	import { page } from '$app/state';
 	import type { Channel } from '$lib/helpers/RepackDownloadHelper';
 	import { downloadUrls } from '$lib/helpers/RepackDownloadHelper';
-	import mupen64 from '$lib/assets/mupen64.svg';
-	import { Button, Card } from 'flowbite-svelte';
-	import { HeartSolid } from 'flowbite-svelte-icons';
+	import MupenLogoAnimated from '$lib/components/MupenLogoAnimated.svelte';
 	import StarBeg from '$lib/components/StarBeg.svelte';
 	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
-	const channel = page.params.channel as Channel;
+	const channel = $derived(page.params.channel as Channel);
 
-	const channelToDocs: Partial<Record<Channel, string>> = {
+	const channelToDocs = {
 		'stable-windows-x86': '/docs/mupen64/stable',
 		'stable-windows-x64': '/docs/mupen64/stable',
 		'nightly-windows-x86': '/docs/mupen64/nightly',
 		'nightly-windows-x64': '/docs/mupen64/nightly'
-	};
+	} as const satisfies Record<Channel, string>;
 </script>
 
 <svelte:head>
@@ -33,7 +31,9 @@
 			class="mx-auto mb-8 flex max-w-4xl flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div class="flex w-full flex-col items-center gap-2">
-				<img src={mupen64} alt="Mupen64" class="h-32 w-32" />
+				<div class="h-32 w-32">
+					<MupenLogoAnimated duration={16} nightly={channel.startsWith('nightly-')} />
+				</div>
 
 				<br />
 
@@ -53,9 +53,9 @@
 				<br />
 
 				<p class="text-center">
-					Download didn't start? Try the <a class="app-link" href={downloadUrls[channel]}
-						>direct download</a
-					>.
+					Download didn't start? Try the
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- External GitHub archive. -->
+					<a class="app-link" href={downloadUrls[channel]}>direct download</a>.
 				</p>
 
 				<StarBeg class="mt-8 max-w-xl" />
