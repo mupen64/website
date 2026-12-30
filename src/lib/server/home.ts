@@ -16,7 +16,9 @@ export function getHomePageData(): HomePageData {
 					.replace(/&(amp|lt|gt|quot|#39);/g, (_, entity: string) => {
 						return { amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" }[entity]!;
 					})
-					.replace(/\s+/g, ' ')
+					.replace(/\r\n?/g, '\n')
+					.replace(/[^\S\n]+/g, ' ')
+					.replace(/^ *\n/gm, '')
 					.trim()
 					.slice(0, 280)
 			}))
