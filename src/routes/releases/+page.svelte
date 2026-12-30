@@ -10,7 +10,6 @@
 	import { resolve } from '$app/paths';
 	import RepackDownloadButton from '#lib/components/RepackDownloadButton.svelte';
 	import { onMount, tick } from 'svelte';
-	import { SvelteURL } from 'svelte/reactivity';
 	import ReleaseDate from '#lib/components/ReleaseDate.svelte';
 	import ChannelPill from '#lib/components/ChannelPill.svelte';
 	import Pill from '#lib/components/Pill.svelte';
@@ -53,7 +52,7 @@
 	});
 
 	function updateFilters(nextProducts: Product[], nextChannels: Channel[]) {
-		const url = new URL(page.url);
+		const url = new URL(page.url.href);
 		if (nextProducts.length) {
 			url.searchParams.set('product', nextProducts.join(','));
 		} else {
@@ -65,7 +64,7 @@
 			url.searchParams.set('channel', nextChannels.length ? nextChannels.join(',') : 'all');
 		}
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		goto(url, { replaceState: true, noScroll: true, keepFocus: true, state: page.state });
+		goto(url, { replace: true, reset: false, state: page.state });
 	}
 
 	const latestStableMupen = $derived(
@@ -76,13 +75,13 @@
 		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 			return;
 		event.preventDefault();
-		const url = new SvelteURL(page.url);
+		const url = new URL(page.url.href);
 		url.searchParams.delete('product');
 		if (channel === 'nightly') url.searchParams.set('channel', 'nightly');
 		else url.searchParams.delete('channel');
 		url.hash = id;
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
-		await goto(url, { noScroll: true, keepFocus: true });
+		await goto(url, { reset: false });
 		await tick();
 		document.getElementById(id)?.scrollIntoView();
 	}
