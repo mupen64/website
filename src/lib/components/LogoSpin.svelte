@@ -12,13 +12,13 @@
 	} = $props();
 
 	const turn = Math.PI * 2;
-	const coastTime = 1.8;
-	const maxSpeed = 2 * turn;
+	const baseCoastTime = 0.4;
 	let logo: HTMLButtonElement;
 	let angle = $state(Math.PI / 4);
 	let drag: { id: number; x: number; time: number; scale: number; speed: number } | undefined;
 	let origin = Math.PI / 4;
 	let extraSpeed = 0;
+	let coastTime = baseCoastTime;
 	let releasedAt = 0;
 
 	// Integral of (1 - t / T)^3. Sampling the integral keeps the same travel
@@ -30,7 +30,9 @@
 
 	function fling(speed: number) {
 		origin = angle;
-		extraSpeed = Math.max(-maxSpeed, Math.min(maxSpeed, speed)) - turn / duration;
+		extraSpeed = speed - turn / duration;
+		// Each doubling above one turn per second adds another base coast interval.
+		coastTime = baseCoastTime * (1 + Math.log2(Math.max(1, Math.abs(speed) / turn)));
 		releasedAt = performance.now();
 	}
 
