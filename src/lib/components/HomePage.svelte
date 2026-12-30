@@ -74,9 +74,9 @@
 	</Hero>
 
 	{#if data.releases.length}
-		<section class="px-4 pt-16 sm:px-8 lg:px-16" aria-labelledby="latest-releases">
-			<div class="mx-auto max-w-6xl">
-				<Title id="latest-releases">Latest releases</Title>
+		<section class="pt-16" aria-labelledby="latest-releases">
+			<Title id="latest-releases">Latest releases</Title>
+			<div class="mx-auto box-content max-w-6xl px-4 sm:px-8 lg:px-16">
 				<div class="mb-5 flex flex-wrap items-center justify-between gap-3">
 					<p class="text-slate-600 dark:text-slate-400">
 						The latest Mupen64 project family updates.
@@ -132,18 +132,18 @@
 		</section>
 	{/if}
 
-	<section id="showcase" class="p-16 pt-16 pb-0">
-		<div class="mx-auto max-w-6xl">
-			<Title id="showcase">Showcase</Title>
+	<section id="showcase" class="pt-16">
+		<Title id="showcase">Showcase</Title>
+		<div class="mx-auto box-content max-w-6xl px-16">
 			<div class="flex flex-col items-center justify-center">
 				<img src={demo} alt="Demo" class="object-contain" />
 			</div>
 		</div>
 	</section>
 
-	<section id="features" class="p-16">
-		<div class="mx-auto max-w-6xl">
-			<Title id="features">Features</Title>
+	<section id="features" class="py-16">
+		<Title id="features">Features</Title>
+		<div class="mx-auto box-content max-w-6xl px-16">
 			<div class="flex flex-row flex-wrap justify-center gap-8">
 				<Card class="w-80 max-w-72 p-4">
 					<p class="text-xl font-semibold">🔋 Batteries Included</p>

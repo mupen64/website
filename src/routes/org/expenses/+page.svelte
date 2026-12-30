@@ -108,9 +108,8 @@
 	</section>
 
 	<section class="pt-16 pb-16">
+		<Title id="expenses">Expenses by Year</Title>
 		<div class="mx-auto max-w-6xl">
-			<Title id="expenses">Expenses by Year</Title>
-
 			<div class="mb-12 last:mb-0">
 				<h2 class="mb-3 text-xl font-semibold">2022-2024</h2>
 				<p>No expenses in this time period.</p>

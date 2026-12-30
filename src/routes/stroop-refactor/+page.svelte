@@ -22,9 +22,9 @@
 		dark={false}
 	></Hero>
 
-	<section id="about" class="mb-12 p-16 pb-0">
-		<div class="mx-auto max-w-6xl">
-			<Title id="about">About</Title>
+	<section id="about" class="mb-12 pt-16">
+		<Title id="about">About</Title>
+		<div class="mx-auto box-content max-w-6xl px-16">
 			<div class="flex flex-col items-center justify-center">
 				<p>STROOP is a powerful diagnostic tool for Super Mario 64.</p>
 				<p>

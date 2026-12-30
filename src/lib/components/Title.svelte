@@ -60,13 +60,16 @@
 	}
 </script>
 
-<div class="mb-12 flex flex-row items-center justify-center gap-4 text-3xl font-bold">
-	<div class="flex w-full max-w-3xs flex-col gap-4">
-		<hr class="w-full border-2 border-dashed border-primary-800 dark:border-primary-500" />
-		<hr class="w-full border-2 border-dashed border-primary-800 dark:border-primary-500" />
-	</div>
-	<span class="text-primary-600 dark:text-primary-400" aria-hidden="true">[</span>
-	<h1 {id} class="doc-heading scroll-mt-24 pr-8 pl-8 whitespace-nowrap">
+<div class="mb-12 flex items-center justify-center text-3xl font-bold">
+	<div
+		class="title-grid h-6 min-w-2 flex-1 border-y bg-primary-600/10 text-primary-600 dark:bg-primary-500/15 dark:text-primary-500"
+		aria-hidden="true"
+	></div>
+	<span
+		class="h-6 w-2.5 shrink-0 border-y border-l text-primary-600 dark:text-primary-500"
+		aria-hidden="true"
+	></span>
+	<h1 {id} class="doc-heading min-w-0 scroll-mt-24 px-6 text-center break-words sm:px-8">
 		{@render children?.()}
 		{#if id}
 			<a
@@ -92,14 +95,26 @@
 			</a>
 		{/if}
 	</h1>
-	<span class="text-primary-600 dark:text-primary-400" aria-hidden="true">]</span>
-	<div class="flex w-full max-w-3xs flex-col gap-4">
-		<hr class="w-full border-2 border-dashed border-primary-800 dark:border-primary-500" />
-		<hr class="w-full border-2 border-dashed border-primary-800 dark:border-primary-500" />
-	</div>
+	<span
+		class="h-6 w-2.5 shrink-0 border-y border-r text-primary-600 dark:text-primary-500"
+		aria-hidden="true"
+	></span>
+	<div
+		class="title-grid h-6 min-w-2 flex-1 border-y bg-primary-600/10 text-primary-600 dark:bg-primary-500/15 dark:text-primary-500"
+		aria-hidden="true"
+	></div>
 </div>
 
 <style>
+	.title-grid {
+		--grid-line: color-mix(in srgb, currentColor 25%, transparent);
+		background-image:
+			linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+		background-size: 0.5rem 0.5rem;
+		background-origin: border-box;
+	}
+
 	.doc-heading-link {
 		left: 0;
 	}
