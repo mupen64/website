@@ -1,7 +1,7 @@
 <script lang="ts">
-	import mupen64 from '$lib/assets/mupen64.svg';
-	import sm64luaredux from '$lib/assets/sm64luaredux.webp';
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
+	import mupen64 from '#lib/assets/mupen64.svg';
+	import sm64luaredux from '#lib/assets/sm64luaredux.webp';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
 
 	let { data } = $props();
 

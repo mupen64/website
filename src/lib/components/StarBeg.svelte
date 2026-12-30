@@ -1,5 +1,5 @@
 <script>
-	import GithubLogo from '$lib/assets/GithubLogo.svelte';
+	import GithubLogo from '#lib/assets/GithubLogo.svelte';
 	import { Card, Button } from 'flowbite-svelte';
 	import { HeartSolid } from 'flowbite-svelte-icons';
 	let { class: class_name = '' } = $props();

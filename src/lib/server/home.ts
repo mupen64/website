@@ -1,5 +1,5 @@
-import { getReleases } from '$lib/server/releases';
-import type { HomePageData } from '$lib/types/home';
+import { getReleases } from '#lib/server/releases.ts';
+import type { HomePageData } from '#lib/types/home.ts';
 
 export function getHomePageData(): HomePageData {
 	return {

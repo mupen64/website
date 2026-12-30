@@ -1,4 +1,4 @@
-import { doc_name_to_friendly_name } from '$lib/helpers/DocNameConverter';
+import { doc_name_to_friendly_name } from '#lib/helpers/DocNameConverter.ts';
 
 export const DOCS_PRODUCTS = ['mupen64', 'redux'] as const;
 export const DOCS_CHANNELS = ['stable', 'nightly'] as const;

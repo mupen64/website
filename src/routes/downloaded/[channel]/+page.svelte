@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import type { Channel } from '$lib/helpers/RepackDownloadHelper';
-	import { downloadUrls } from '$lib/helpers/RepackDownloadHelper';
-	import MupenLogo from '$lib/components/MupenLogo.svelte';
-	import StarBeg from '$lib/components/StarBeg.svelte';
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
+	import type { Channel } from '#lib/helpers/RepackDownloadHelper.ts';
+	import { downloadUrls } from '#lib/helpers/RepackDownloadHelper.ts';
+	import MupenLogo from '#lib/components/MupenLogo.svelte';
+	import StarBeg from '#lib/components/StarBeg.svelte';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
 	const channel = $derived(page.params.channel as Channel);
 
 	const channelToDocs = {

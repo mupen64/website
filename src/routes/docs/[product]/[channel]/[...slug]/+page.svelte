@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import mupen64 from '$lib/assets/mupen64.svg';
-	import sm64luaredux from '$lib/assets/sm64luaredux.webp';
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
+	import mupen64 from '#lib/assets/mupen64.svg';
+	import sm64luaredux from '#lib/assets/sm64luaredux.webp';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
 
 	type DocsPageData = {
 		product: 'mupen64' | 'redux';

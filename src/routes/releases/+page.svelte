@@ -1,20 +1,20 @@
 <script lang="ts">
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
-	import mupen64 from '$lib/assets/mupen64.svg';
-	import redux from '$lib/assets/sm64luaredux.webp';
-	import ugui from '$lib/assets/ugui.webp';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
+	import mupen64 from '#lib/assets/mupen64.svg';
+	import redux from '#lib/assets/sm64luaredux.webp';
+	import ugui from '#lib/assets/ugui.webp';
 	import type { PageData } from './$types';
 
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import RepackDownloadButton from '$lib/components/RepackDownloadButton.svelte';
+	import RepackDownloadButton from '#lib/components/RepackDownloadButton.svelte';
 	import { onMount, tick } from 'svelte';
 	import { SvelteURL } from 'svelte/reactivity';
-	import ReleaseDate from '$lib/components/ReleaseDate.svelte';
-	import ChannelPill from '$lib/components/ChannelPill.svelte';
-	import Pill from '$lib/components/Pill.svelte';
-	import CollapsibleReleaseNotes from '$lib/components/CollapsibleReleaseNotes.svelte';
+	import ReleaseDate from '#lib/components/ReleaseDate.svelte';
+	import ChannelPill from '#lib/components/ChannelPill.svelte';
+	import Pill from '#lib/components/Pill.svelte';
+	import CollapsibleReleaseNotes from '#lib/components/CollapsibleReleaseNotes.svelte';
 
 	let { data }: { data: PageData } = $props();
 

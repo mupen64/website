@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import DocsTree from '$lib/components/DocsTree.svelte';
+	import DocsTree from '#lib/components/DocsTree.svelte';
 	import type { Snippet } from 'svelte';
 	import type { LayoutData } from './$types';
 

@@ -1,5 +1,5 @@
-import { SITE_ORIGIN } from '$lib/site';
-import { buildDocHref, DOCS_CHANNELS, DOCS_PRODUCTS, listDocSlugs } from '$lib/server/docs';
+import { SITE_ORIGIN } from '#lib/site.ts';
+import { buildDocHref, DOCS_CHANNELS, DOCS_PRODUCTS, listDocSlugs } from '#lib/server/docs.ts';
 
 export const prerender = true;
 

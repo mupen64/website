@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import org from '$lib/assets/org.svg';
+	import org from '#lib/assets/org.svg';
 	import { resolve } from '$app/paths';
 
 	const status = $derived(

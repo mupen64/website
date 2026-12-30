@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
-	import ugui from '$lib/assets/ugui.webp';
-	import Hero from '$lib/components/Hero.svelte';
-	import Title from '$lib/components/Title.svelte';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
+	import ugui from '#lib/assets/ugui.webp';
+	import Hero from '#lib/components/Hero.svelte';
+	import Title from '#lib/components/Title.svelte';
 </script>
 
 <SocialMetadata

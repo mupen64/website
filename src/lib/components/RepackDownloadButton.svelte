@@ -7,9 +7,9 @@
 		downloadUrls,
 		startDownloadFromChannel,
 		type Channel
-	} from '$lib/helpers/RepackDownloadHelper';
-	import ChannelPill from '$lib/components/ChannelPill.svelte';
-	import Pill from '$lib/components/Pill.svelte';
+	} from '#lib/helpers/RepackDownloadHelper.ts';
+	import ChannelPill from '#lib/components/ChannelPill.svelte';
+	import Pill from '#lib/components/Pill.svelte';
 
 	let {
 		channels,

@@ -1,19 +1,19 @@
 <script lang="ts">
 	import '../app.css';
-	import mupen64 from '$lib/assets/mupen64.svg';
-	import sm64luaredux from '$lib/assets/sm64luaredux.webp';
-	import ugui from '$lib/assets/ugui.webp';
-	import stroop from '$lib/assets/stroop.svg';
-	import org from '$lib/assets/org.svg';
+	import mupen64 from '#lib/assets/mupen64.svg';
+	import sm64luaredux from '#lib/assets/sm64luaredux.webp';
+	import ugui from '#lib/assets/ugui.webp';
+	import stroop from '#lib/assets/stroop.svg';
+	import org from '#lib/assets/org.svg';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { SITE_ORIGIN } from '$lib/site';
+	import { SITE_ORIGIN } from '#lib/site.ts';
 	import { NavBrand, Navbar, Button } from 'flowbite-svelte';
 	import { ChevronDownOutline, DiscordSolid, HeartSolid } from 'flowbite-svelte-icons';
-	import DocsSearch from '$lib/components/DocsSearch.svelte';
+	import DocsSearch from '#lib/components/DocsSearch.svelte';
 	import type { Snippet } from 'svelte';
-	import StarBeg from '$lib/components/StarBeg.svelte';
-	import GithubLogo from '$lib/assets/GithubLogo.svelte';
+	import StarBeg from '#lib/components/StarBeg.svelte';
+	import GithubLogo from '#lib/assets/GithubLogo.svelte';
 
 	type DocsSearchItem = {
 		title: string;

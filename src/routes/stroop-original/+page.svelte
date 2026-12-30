@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
-	import stroop from '$lib/assets/stroop.svg';
-	import Hero from '$lib/components/Hero.svelte';
-	import Title from '$lib/components/Title.svelte';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
+	import stroop from '#lib/assets/stroop.svg';
+	import Hero from '#lib/components/Hero.svelte';
+	import Title from '#lib/components/Title.svelte';
 	import { resolve } from '$app/paths';
 </script>
 

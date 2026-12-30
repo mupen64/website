@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
 	import {
 		Table,
 		TableBody,
@@ -8,7 +8,7 @@
 		TableHead,
 		TableHeadCell
 	} from 'flowbite-svelte';
-	import Title from '$lib/components/Title.svelte';
+	import Title from '#lib/components/Title.svelte';
 
 	const expenses: ExpenseInput[] = [
 		{

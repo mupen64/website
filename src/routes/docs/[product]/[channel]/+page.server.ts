@@ -10,7 +10,7 @@ import {
 	isDocsProduct,
 	DOCS_CHANNELS,
 	DOCS_PRODUCTS
-} from '$lib/server/docs';
+} from '#lib/server/docs.ts';
 
 export const entries = () =>
 	DOCS_PRODUCTS.flatMap((product) => DOCS_CHANNELS.map((channel) => ({ product, channel })));

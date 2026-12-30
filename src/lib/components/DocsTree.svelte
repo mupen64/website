@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { ChevronDownOutline, ArrowUpRightFromSquareOutline } from 'flowbite-svelte-icons';
 	import { SvelteSet } from 'svelte/reactivity';
-	import mupen64Icon from '$lib/assets/mupen64.svg';
-	import reduxIcon from '$lib/assets/sm64luaredux.webp';
-	import stroopIcon from '$lib/assets/stroop.svg';
-	import type { DocsTreeNode } from '$lib/server/docs';
+	import mupen64Icon from '#lib/assets/mupen64.svg';
+	import reduxIcon from '#lib/assets/sm64luaredux.webp';
+	import stroopIcon from '#lib/assets/stroop.svg';
+	import type { DocsTreeNode } from '#lib/server/docs.ts';
 	import DocsTree from './DocsTree.svelte';
 	import ChannelPill from './ChannelPill.svelte';
 

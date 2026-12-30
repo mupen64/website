@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { DOCS_CHANNELS, getDocContent, getDocHrefForSlug, listDocSlugs } from '$lib/server/docs';
+import { DOCS_CHANNELS, getDocContent, getDocHrefForSlug, listDocSlugs } from '#lib/server/docs.ts';
 
 export const entries = async () => {
 	const slugs = new Set<string>(['']);

@@ -1,8 +1,8 @@
 <script lang="ts">
 
 	import { resolve } from '$app/paths';
-	import mupen64Icon from '$lib/assets/mupen64.svg';
-	import reduxIcon from '$lib/assets/sm64luaredux.webp';
+	import mupen64Icon from '#lib/assets/mupen64.svg';
+	import reduxIcon from '#lib/assets/sm64luaredux.webp';
 	import ChannelPill from './ChannelPill.svelte';
 
 	type DocsSearchItem = {

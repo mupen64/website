@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { formatRelativeTime } from '$lib/helpers/RelativeTime';
+	import { formatRelativeTime } from '#lib/helpers/RelativeTime.ts';
 
 	let { date, class: className = '' }: { date: string; class?: string } = $props();
 	let now = $state<number | null>(null);

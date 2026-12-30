@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import { Marked, type Renderer, type Tokens } from 'marked';
 import type { PageServerLoad } from './$types';
-import { doc_name_to_friendly_name } from '$lib/helpers/DocNameConverter';
+import { doc_name_to_friendly_name } from '#lib/helpers/DocNameConverter.ts';
 import {
 	buildDocHref,
 	DOCS_CHANNELS,
@@ -12,7 +12,7 @@ import {
 	isDocsChannel,
 	isDocsProduct,
 	listDocSlugs
-} from '$lib/server/docs';
+} from '#lib/server/docs.ts';
 
 export const entries = async () => {
 	const entries: Array<{ product: string; channel: string; slug: string }> = [];

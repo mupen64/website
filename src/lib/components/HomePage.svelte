@@ -1,19 +1,19 @@
 <script lang="ts">
-	import SocialMetadata from '$lib/components/SocialMetadata.svelte';
+	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
 	import { Card } from 'flowbite-svelte';
-	import RepackDownloadButton from '$lib/components/RepackDownloadButton.svelte';
-	import mupen64 from '$lib/assets/mupen64.svg';
+	import RepackDownloadButton from '#lib/components/RepackDownloadButton.svelte';
+	import mupen64 from '#lib/assets/mupen64.svg';
 	import MupenLogo from './MupenLogo.svelte';
-	import lua from '$lib/assets/lua.svg';
-	import demo from '$lib/assets/demo.webp';
-	import Hero from '$lib/components/Hero.svelte';
-	import Title from '$lib/components/Title.svelte';
+	import lua from '#lib/assets/lua.svg';
+	import demo from '#lib/assets/demo.webp';
+	import Hero from '#lib/components/Hero.svelte';
+	import Title from '#lib/components/Title.svelte';
 	import { resolve } from '$app/paths';
-	import versions from '$lib/assets/versions.json';
-	import redux from '$lib/assets/sm64luaredux.webp';
-	import ugui from '$lib/assets/ugui.webp';
-	import type { HomePageData } from '$lib/types/home';
-	import ReleaseDate from '$lib/components/ReleaseDate.svelte';
+	import versions from '#lib/assets/versions.json';
+	import redux from '#lib/assets/sm64luaredux.webp';
+	import ugui from '#lib/assets/ugui.webp';
+	import type { HomePageData } from '#lib/types/home.ts';
+	import ReleaseDate from '#lib/components/ReleaseDate.svelte';
 
 	let { data, nightly = false }: { data: HomePageData; nightly?: boolean } = $props();
 

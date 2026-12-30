@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { buildDocsChannelHref, DOCS_PRODUCTS, isDocsProduct } from '$lib/server/docs';
+import { buildDocsChannelHref, DOCS_PRODUCTS, isDocsProduct } from '#lib/server/docs.ts';
 
 export const entries = () => DOCS_PRODUCTS.map((product) => ({ product }));
 
