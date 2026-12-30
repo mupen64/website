@@ -15,6 +15,8 @@ Mupen64 now requires an SSE 4.1-capable CPU to run.
 - Added `memory.readqword2`, `memory.writeqword2`, `memory.readdouble2`, and `memory.writedouble2`.
 - Added support for drag-and-dropping cheat files (`.cht`) onto Mupen.
 - Added a "Don't show again" button that silences toasts of a given type until a restart.
+- Added a "More..." button to the config dialog with "Open config folder" and "Reset all settings" options.
+- Removed the "Reset all to default" context menu option from the config dialog in favor of the "Reset all settings" option.
 - Added a prompt to make Mupen64 the default app for .m64 movie files.
 - Added seek string format help to the Seeker dialog.
 - Added a drag-and-drop overlay to inform about supported file types.
@@ -27,6 +29,7 @@ Mupen64 now requires an SSE 4.1-capable CPU to run.
 - Added more built-in 16:9 resolutions to TASVideo.
 - Overhauled the statusbar.
 - Overhauled the cheat dialog (with new import/export buttons).
+- Overhauled the ROM country icons in the rombrowser.
 - Improved command palette search.
 - Improved the layout of the movie recording/playback dialog.
 - Replaced on/off option item text in the config dialog and command palette with checkboxes.
@@ -70,6 +73,9 @@ Mupen64 now requires an SSE 4.1-capable CPU to run.
 - Fixed multi-line subtitles in toasts causing them to fill the window horizontally.
 - Fixed low contrast on option item changed indicators in dark mode.
 - Fixed inconsistent capitalization of option item names.
+- Fixed the FPS and VI/s counters fluctuating excessively, especially during fast-forward and after unpausing.
+- Fixed emulation running slightly below full speed when some frames take too long to emulate.
+- Fixed very low speed modifiers (below about 3%) causing emulation to run at unlimited speed.
 
 ## ⚡ Performance
 
