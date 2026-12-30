@@ -10,6 +10,7 @@
 	import { resolve } from '$app/paths';
 	import RepackDownloadButton from '#lib/components/RepackDownloadButton.svelte';
 	import { onMount, tick } from 'svelte';
+	import { SvelteURL } from 'svelte/reactivity';
 	import ReleaseDate from '#lib/components/ReleaseDate.svelte';
 	import ChannelPill from '#lib/components/ChannelPill.svelte';
 	import Pill from '#lib/components/Pill.svelte';
@@ -52,7 +53,7 @@
 	});
 
 	function updateFilters(nextProducts: Product[], nextChannels: Channel[]) {
-		const url = new URL(page.url.href);
+		const url = new SvelteURL(page.url.href);
 		if (nextProducts.length) {
 			url.searchParams.set('product', nextProducts.join(','));
 		} else {
@@ -75,7 +76,7 @@
 		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
 			return;
 		event.preventDefault();
-		const url = new URL(page.url.href);
+		const url = new SvelteURL(page.url.href);
 		url.searchParams.delete('product');
 		if (channel === 'nightly') url.searchParams.set('channel', 'nightly');
 		else url.searchParams.delete('channel');
@@ -198,12 +199,15 @@
 
 	<div class="flex flex-col gap-6">
 		{#each filteredReleases as release (release.id)}
-			{@const product = products.find((product) => product.id === release.product)!}
-			{@const hasRepack =
+			{const product = $derived(products.find((product) => product.id === release.product)!)}
+			{const hasRepack = $derived(
 				release.product === 'mupen64' &&
-				(release.channel === 'nightly' || release.id === latestStableMupen?.id)}
-			{@const repackRelease = data.releases.find(
-				(candidate) => candidate.product === 'mupen64' && candidate.channel === release.channel
+					(release.channel === 'nightly' || release.id === latestStableMupen?.id)
+			)}
+			{const repackRelease = $derived(
+				data.releases.find(
+					(candidate) => candidate.product === 'mupen64' && candidate.channel === release.channel
+				)
 			)}
 
 			<article

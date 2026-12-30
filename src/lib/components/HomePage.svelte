@@ -91,7 +91,7 @@
 					tabindex="0"
 				>
 					{#each data.releases as release (release.id)}
-						{@const product = releaseProducts[release.product]}
+					{const product = $derived(releaseProducts[release.product])}
 						<a
 							href={resolve(`/releases#${release.id}`)}
 							class="w-80 max-w-[85vw] shrink-0 snap-start rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500"

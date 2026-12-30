@@ -94,7 +94,7 @@
 		return resolve('/docs/[product]/[channel]/[...slug]', {
 			product,
 			channel,
-			slug: slug.map(decodeURIComponent).join('/')
+			slug: slug.join('/')
 		});
 	}
 </script>

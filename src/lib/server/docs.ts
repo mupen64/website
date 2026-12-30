@@ -24,7 +24,7 @@ export type DocsNavItem = {
 
 export type DocsChannelLink = {
 	channel: DocsChannel;
-	href: string;
+	slug: string;
 	available: boolean;
 };
 
@@ -146,9 +146,11 @@ export function buildDocsChannelHref(product: DocsProduct, channel: DocsChannel)
 }
 
 export function buildDocHref(product: DocsProduct, channel: DocsChannel, slug: string) {
-	const encodedSlug = normalizeSlug(slug).split('/').map(encodeURIComponent).join('/');
+	return `/docs/${product}/${channel}/${encodeDocSlug(normalizeSlug(slug))}`;
+}
 
-	return `/docs/${product}/${channel}/${encodedSlug}`;
+function encodeDocSlug(slug: string) {
+	return slug.split('/').map(encodeURIComponent).join('/');
 }
 
 export async function getDocsSearchIndex(): Promise<DocsSearchItem[]> {
@@ -273,14 +275,14 @@ export async function getDocsChannelLinks(
 	return Promise.all(
 		DOCS_CHANNELS.map(async (channel) => {
 			const available = await hasDocs(product, channel);
-			const href =
+			const slug =
 				normalizedSlug && (await getDocContent(product, channel, normalizedSlug))
-					? buildDocHref(product, channel, normalizedSlug)
-					: buildDocsChannelHref(product, channel);
+					? encodeDocSlug(normalizedSlug)
+					: '';
 
 			return {
 				channel,
-				href,
+				slug,
 				available
 			};
 		})

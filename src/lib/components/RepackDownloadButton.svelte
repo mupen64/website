@@ -52,7 +52,7 @@
 		event.preventDefault();
 		const cleanup = startDownloadFromChannel(channel);
 		setTimeout(() => {
-			goto(resolve(`/downloaded/${channel}`));
+			goto(resolve('/downloaded/[channel]', { channel }));
 			setTimeout(() => cleanup(), 1000);
 		}, 300);
 	}
@@ -83,7 +83,7 @@
 
 		<Dropdown placement="bottom-end" class="list-none">
 			{#each homeOptions as option (option)}
-				{@const channel = option.startsWith('nightly-') ? 'nightly' : 'stable'}
+				{const channel = $derived(option.startsWith('nightly-') ? 'nightly' : 'stable')}
 				<DropdownItem
 					class={channel === 'nightly' ? 'group/nightly' : undefined}
 					href={downloadUrls[option]}
@@ -124,8 +124,8 @@
 	</div>
 {:else}
 	{#each channels as channel (channel)}
-		{@const download64 = `${channel}-windows-x64` as Channel}
-		{@const download32 = `${channel}-windows-x86` as Channel}
+		{const download64 = $derived(`${channel}-windows-x64` as const)}
+		{const download32 = $derived(`${channel}-windows-x86` as const)}
 		<div class="flex items-stretch gap-2">
 			<Button
 				href={downloadUrls[download64]}

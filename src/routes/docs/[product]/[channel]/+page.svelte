@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import mupen64 from '#lib/assets/mupen64.svg';
 	import sm64luaredux from '#lib/assets/sm64luaredux.webp';
 	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
@@ -65,7 +66,13 @@
 					class="inline-flex overflow-hidden rounded-lg border border-slate-300 dark:border-slate-700"
 				>
 					{#each data.channel_links as link, i (i)}
-						<a href={link.href} class={channelLinkClass(link.channel === data.channel, i)}>
+						<a
+							href={resolve('/docs/[product]/[channel]', {
+								product: data.product,
+								channel: link.channel
+							})}
+							class={channelLinkClass(link.channel === data.channel, i)}
+						>
 							{link.channel}
 						</a>
 					{/each}

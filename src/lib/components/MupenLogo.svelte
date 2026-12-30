@@ -133,12 +133,12 @@
 
 <LogoSpin {duration} {nightly}>
 	{#snippet children(angle: number)}
-		{@const faces = project(angle)}
+		{const faces = $derived(project(angle))}
 		<svg
 			viewBox="-2 -2 120 120"
 			role="img"
 			aria-label={nightly ? 'Mupen64 Nightly Logo' : 'Mupen64 Logo'}
-			class:nightly
+			class={{ nightly }}
 		>
 			<defs>
 				<linearGradient id="{id}-top" x2="0%" y1="-15%" y2="100%">

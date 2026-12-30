@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { ChevronDownOutline, ArrowUpRightFromSquareOutline } from 'flowbite-svelte-icons';
 	import { SvelteSet } from 'svelte/reactivity';
 	import mupen64Icon from '#lib/assets/mupen64.svg';
@@ -65,7 +66,7 @@
 						aria-expanded={expanded.has(node.id)}
 						onclick={() => toggle(node)}
 					>
-						<span class:rotate-180={expanded.has(node.id)} class="transition-transform">
+						<span class={['transition-transform', { 'rotate-180': expanded.has(node.id) }]}>
 							<ChevronDownOutline class="h-4 w-4" />
 						</span>
 					</button>
@@ -74,8 +75,9 @@
 				{/if}
 
 				{#if node.href}
+					<!-- eslint-disable svelte/no-navigation-without-resolve -- External docs links use their original URL. -->
 					<a
-						href={node.href}
+						href={node.external ? node.href : resolve(node.href.slice(1) as `docs/${string}`)}
 						class={`min-w-0 flex-1 rounded-md px-2 py-1.5 text-sm hover:bg-slate-200/80 dark:hover:bg-slate-800/80 ${activeHref === node.href ? 'bg-primary-100 font-semibold text-primary-800 dark:bg-primary-900/40 dark:text-primary-200' : 'text-slate-700 dark:text-slate-300'}`}
 						onclick={onNavigate}
 					>
@@ -96,6 +98,7 @@
 							{/if}
 						</span>
 					</a>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				{:else}
 					<span class="min-w-0 flex-1 px-2 py-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">{node.label}</span>
 				{/if}

@@ -12,7 +12,6 @@
 	import { ChevronDownOutline, DiscordSolid, HeartSolid } from 'flowbite-svelte-icons';
 	import DocsSearch from '#lib/components/DocsSearch.svelte';
 	import type { Snippet } from 'svelte';
-	import StarBeg from '#lib/components/StarBeg.svelte';
 	import GithubLogo from '#lib/assets/GithubLogo.svelte';
 
 	type DocsSearchItem = {
@@ -139,7 +138,7 @@
 							>Releases</a
 						>
 						<a
-							href={resolve('/docs/mupen64/stable')}
+							href={resolve('/docs/[product]/[channel]', { product: 'mupen64', channel: 'stable' })}
 							class={`${navItemClass} flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium lg:flex lg:w-auto lg:justify-start`}
 							>Docs</a
 						>

@@ -15,17 +15,16 @@
 		const observer = new ResizeObserver(updateOverflow);
 		observer.observe(node);
 		updateOverflow();
-		return { destroy: () => observer.disconnect() };
+		return () => observer.disconnect();
 	}
 </script>
 
 <div
 	id={contentId}
-	class="notes-preview"
-	class:collapsed={!expanded}
+	class={['notes-preview', { collapsed: !expanded }]}
 	onfocusin={() => (expanded = true)}
 >
-	<div class="flow-root" use:measure>
+	<div class="flow-root" {@attach measure}>
 		{@render children()}
 	</div>
 </div>

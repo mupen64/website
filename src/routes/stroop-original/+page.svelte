@@ -17,7 +17,7 @@
 		description="Advanced diagnostic tool for Super Mario 64."
 		logo={stroop}
 		repository="https://github.com/SM64-TAS-ABC/STROOP"
-		docs={resolve('/docs/[product]', { product: 'stroop-original' })}
+		docs={resolve('/docs/stroop-original')}
 		palette="neutral"
 		dark={false}
 	></Hero>
@@ -29,7 +29,7 @@
 				<p>STROOP is a powerful diagnostic tool for Super Mario 64.</p>
 				<p>
 					This is the original STROOP. For the refactored fork with better performance and new
-					features, see <a class="app-link" href="/stroop-refactor">STROOP Refactor</a>.
+					features, see <a class="app-link" href={resolve('/stroop-refactor')}>STROOP Refactor</a>.
 				</p>
 				<p>
 					This version is provided because STROOP Refactor's feature set doesn't yet match the

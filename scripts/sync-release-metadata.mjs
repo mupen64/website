@@ -55,7 +55,9 @@ export function createRequester({
 					redirect: 'error'
 				});
 			} catch (error) {
-				if (attempt === 2) throw new Error(`Request failed for ${url}: ${error.message}`);
+				if (attempt === 2) {
+					throw new Error(`Request failed for ${url}: ${error.message}`, { cause: error });
+				}
 				await sleep(1000 * 2 ** attempt);
 				continue;
 			}
@@ -63,7 +65,7 @@ export function createRequester({
 				try {
 					return await response.json();
 				} catch (error) {
-					throw new Error(`Invalid JSON from ${url}: ${error.message}`);
+					throw new Error(`Invalid JSON from ${url}: ${error.message}`, { cause: error });
 				}
 			}
 

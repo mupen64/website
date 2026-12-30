@@ -9,11 +9,12 @@
 	const channel = $derived(page.params.channel as Channel);
 
 	const channelToDocs = {
-		'stable-windows-x86': '/docs/mupen64/stable',
-		'stable-windows-x64': '/docs/mupen64/stable',
-		'nightly-windows-x86': '/docs/mupen64/nightly',
-		'nightly-windows-x64': '/docs/mupen64/nightly'
+		'stable-windows-x86': 'stable',
+		'stable-windows-x64': 'stable',
+		'nightly-windows-x86': 'nightly',
+		'nightly-windows-x64': 'nightly'
 	} as const satisfies Record<Channel, string>;
+	const docsChannel = $derived(channelToDocs[channel]);
 </script>
 
 <svelte:head>
@@ -39,10 +40,15 @@
 
 				<p class="text-center text-xl">Thank you for downloading Mupen64 {channel}!</p>
 
-				{#if channelToDocs[channel]}
+				{#if docsChannel}
 					<p class="text-center">
-						Visit the <a class="app-link" href={resolve(channelToDocs[channel])}>Quickstart guide</a
-						> for instructions on how to use Mupen64.
+						Visit the
+						<a
+							class="app-link"
+							href={resolve('/docs/[product]/[channel]', { product: 'mupen64', channel: docsChannel })}
+							>Quickstart guide</a
+						>
+						for instructions on how to use Mupen64.
 					</p>
 				{:else}
 					<p class="text-center">

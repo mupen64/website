@@ -3,18 +3,9 @@
 	import mupen64 from '#lib/assets/mupen64.svg';
 	import sm64luaredux from '#lib/assets/sm64luaredux.webp';
 	import SocialMetadata from '#lib/components/SocialMetadata.svelte';
+	import type { PageData } from './$types';
 
-	type DocsPageData = {
-		product: 'mupen64' | 'redux';
-		product_label: string;
-		channel: 'stable' | 'nightly';
-		channel_links: Array<{ channel: 'stable' | 'nightly'; href: string; available: boolean }>;
-
-		content: string;
-		title: string;
-	};
-
-	let { data }: { data: DocsPageData } = $props();
+	let { data }: { data: PageData } = $props();
 
 	let content_ref: HTMLDivElement | undefined = $state();
 
@@ -131,7 +122,11 @@
 			>
 				{#each data.channel_links as link, i (i)}
 					<a
-						href={resolve(link.href as `/docs/${string}`)}
+						href={resolve('/docs/[product]/[channel]/[...slug]', {
+							product: data.product,
+							channel: link.channel,
+							slug: link.slug
+						})}
 						class={channelLinkClass(link.channel === data.channel, i)}
 					>
 						{link.channel}
