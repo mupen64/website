@@ -18,7 +18,7 @@
 		version={versions.sm64luaredux}
 		description="Powerful SM64 TASing utility."
 		logo={sm64luaredux}
-		repository="https://codeberg.org/mupen64/SM64LuaRedux"
+		repository="https://github.com/mupen64/SM64LuaRedux"
 		docs={resolve('/docs/[product]', { product: 'redux' })}
 		palette="neutral"
 		dark={false}

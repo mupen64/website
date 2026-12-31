@@ -19,7 +19,7 @@ type IndexedRelease = Release & { position: number; comparisonContent: string };
 
 const repositories: Record<ReleaseProduct, string> = {
 	mupen64: 'https://github.com/mupen64/mupen64-rr-lua',
-	redux: 'https://codeberg.org/mupen64/SM64LuaRedux',
+	redux: 'https://github.com/mupen64/SM64LuaRedux',
 	ugui: 'https://github.com/mupen64/ugui'
 };
 

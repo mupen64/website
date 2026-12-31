@@ -4,12 +4,12 @@ import { pathToFileURL } from 'node:url';
 
 const repositories = {
 	mupen64: 'https://api.github.com/repos/mupen64/mupen64-rr-lua',
-	redux: 'https://codeberg.org/api/v1/repos/mupen64/SM64LuaRedux',
+	redux: 'https://api.github.com/repos/mupen64/SM64LuaRedux',
 	ugui: 'https://api.github.com/repos/mupen64/ugui'
 };
 // Releases re-created by a repository move carry the move date in published_at.
 // For these, created_at (the tagged commit's date) is preferred.
-const republished = new Set(['ugui']);
+const republished = new Set(['redux', 'ugui']);
 const maxPages = 100;
 const pageSize = 100;
 
