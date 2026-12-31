@@ -20,7 +20,7 @@ type IndexedRelease = Release & { position: number; comparisonContent: string };
 const repositories: Record<ReleaseProduct, string> = {
 	mupen64: 'https://github.com/mupen64/mupen64-rr-lua',
 	redux: 'https://codeberg.org/mupen64/SM64LuaRedux',
-	ugui: 'https://codeberg.org/mupen64/ugui'
+	ugui: 'https://github.com/mupen64/ugui'
 };
 
 const modules = import.meta.glob(
@@ -37,7 +37,7 @@ function escapeHtml(value: string) {
 function sourceDirectory(product: ReleaseProduct, channel: ReleaseChannel, version: string) {
 	const repository = repositories[product];
 	const ref = channel === 'nightly' ? 'main' : encodeURIComponent(version);
-	if (product === 'mupen64') return `${repository}/blob/${ref}/`;
+	if (repository.startsWith('https://github.com/')) return `${repository}/blob/${ref}/`;
 	return `${repository}/src/${channel === 'nightly' ? 'branch' : 'tag'}/${ref}/`;
 }
 
@@ -124,7 +124,7 @@ export function parseChangelog(
 			href:
 				channel === 'nightly'
 					? product === 'ugui'
-						? `${repository}/src/branch/main`
+						? `${repository}/tree/main`
 						: `${repository}/releases`
 					: `${repository}/releases/tag/${encodeURIComponent(title)}`,
 			sourceHref: `${base}CHANGELOG.md`,

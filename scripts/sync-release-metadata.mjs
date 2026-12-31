@@ -5,8 +5,11 @@ import { pathToFileURL } from 'node:url';
 const repositories = {
 	mupen64: 'https://api.github.com/repos/mupen64/mupen64-rr-lua',
 	redux: 'https://codeberg.org/api/v1/repos/mupen64/SM64LuaRedux',
-	ugui: 'https://codeberg.org/api/v1/repos/mupen64/ugui'
+	ugui: 'https://api.github.com/repos/mupen64/ugui'
 };
+// Releases re-created by a repository move carry the move date in published_at.
+// For these, created_at (the tagged commit's date) is preferred.
+const republished = new Set(['ugui']);
 const maxPages = 100;
 const pageSize = 100;
 
@@ -16,12 +19,14 @@ export function isoDate(value) {
 	return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
 }
 
-export function releaseDates(releases) {
+export function releaseDates(releases, { preferCreated = false } = {}) {
 	const stable = Object.create(null);
 	for (const release of releases) {
 		if (release.draft || typeof release.tag_name !== 'string') continue;
 		const tag = release.tag_name.replace(/^v/i, '');
-		const date = isoDate(release.published_at) ?? isoDate(release.created_at);
+		const published = isoDate(release.published_at);
+		const created = isoDate(release.created_at);
+		const date = preferCreated ? (created ?? published) : (published ?? created);
 		if (!tag || !date) continue;
 		if (stable[tag] && stable[tag] !== date) {
 			throw new Error(`Conflicting release dates for normalized tag ${tag}`);
@@ -110,7 +115,8 @@ export async function gatherMetadata(request = createRequester()) {
 		const commit = await request(`${base}/${commitPath}/main`);
 		const nightly = isoDate(commit?.commit?.committer?.date);
 		if (!nightly) throw new Error(`${name}: main commit has no valid commit.committer.date`);
-		metadata[name] = { stable: releaseDates(releases), nightly };
+		const stable = releaseDates(releases, { preferCreated: republished.has(name) });
+		metadata[name] = { stable, nightly };
 	}
 	return metadata;
 }

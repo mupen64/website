@@ -15,7 +15,7 @@
 		name="ugui"
 		description="Flexible immediate-mode Lua GUI library."
 		logo={ugui}
-		repository="https://codeberg.org/mupen64/ugui"
+		repository="https://github.com/mupen64/ugui"
 		palette="ugui"
 		dark={true}
 	></Hero>
