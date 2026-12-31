@@ -7,8 +7,6 @@ node_modules
 .wrangler
 /.svelte-kit
 /build
-!/build/
-!/build/**
 
 # OS
 .DS_Store
