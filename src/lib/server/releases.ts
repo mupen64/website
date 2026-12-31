@@ -35,10 +35,8 @@ function escapeHtml(value: string) {
 }
 
 function sourceDirectory(product: ReleaseProduct, channel: ReleaseChannel, version: string) {
-	const repository = repositories[product];
 	const ref = channel === 'nightly' ? 'main' : encodeURIComponent(version);
-	if (repository.startsWith('https://github.com/')) return `${repository}/blob/${ref}/`;
-	return `${repository}/src/${channel === 'nightly' ? 'branch' : 'tag'}/${ref}/`;
+	return `${repositories[product]}/blob/${ref}/`;
 }
 
 function renderContent(tokens: TokensList, base: string) {

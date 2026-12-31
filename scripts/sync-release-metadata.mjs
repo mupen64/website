@@ -105,14 +105,12 @@ export async function gatherMetadata(request = createRequester()) {
 			if (page > maxPages) {
 				throw new Error(`${name}: exceeded ${maxPages} release pages; refusing partial metadata`);
 			}
-			const pagination = base.startsWith('https://api.github.com/') ? 'per_page' : 'limit';
-			const batch = await request(`${base}/releases?${pagination}=${pageSize}&page=${page}`);
+			const batch = await request(`${base}/releases?per_page=${pageSize}&page=${page}`);
 			if (!Array.isArray(batch)) throw new Error(`${name}: expected a releases array`);
 			if (batch.length === 0) break;
 			releases.push(...batch);
 		}
-		const commitPath = base.startsWith('https://api.github.com/') ? 'commits' : 'git/commits';
-		const commit = await request(`${base}/${commitPath}/main`);
+		const commit = await request(`${base}/commits/main`);
 		const nightly = isoDate(commit?.commit?.committer?.date);
 		if (!nightly) throw new Error(`${name}: main commit has no valid commit.committer.date`);
 		const stable = releaseDates(releases, { preferCreated: republished.has(name) });

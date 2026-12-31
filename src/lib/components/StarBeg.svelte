@@ -22,9 +22,5 @@
 			<GithubLogo class="w-5" />
 			<span class="ml-2 whitespace-nowrap">Follow on GitHub</span>
 		</Button>
-		<Button size="sm" pill href="https://codeberg.org/mupen64">
-			<HeartSolid />
-			<span class="ml-2 whitespace-nowrap">Follow on Codeberg</span>
-		</Button>
 	</div>
 </Card>

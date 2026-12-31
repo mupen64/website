@@ -9,7 +9,7 @@
 	import { page } from '$app/state';
 	import { SITE_ORIGIN } from '#lib/site.ts';
 	import { NavBrand, Navbar, Button } from 'flowbite-svelte';
-	import { ChevronDownOutline, DiscordSolid, HeartSolid } from 'flowbite-svelte-icons';
+	import { ChevronDownOutline, DiscordSolid } from 'flowbite-svelte-icons';
 	import DocsSearch from '#lib/components/DocsSearch.svelte';
 	import type { Snippet } from 'svelte';
 	import GithubLogo from '#lib/assets/GithubLogo.svelte';
@@ -211,10 +211,6 @@
 				<Button class="mb-5" size="sm" pill href="https://github.com/mupen64">
 					<GithubLogo class="w-5" />
 					<span class="ml-2">Follow on GitHub</span>
-				</Button>
-				<Button class="mb-5" size="sm" pill href="https://codeberg.org/mupen64">
-					<HeartSolid />
-					<span class="ml-2">Follow on Codeberg</span>
 				</Button>
 			</div>
 
